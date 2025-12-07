@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+{% block content %}
+<h2>Projects</h2>
+<a href="/projects/create/">Create Project</a>
+<ul>
+{% for project in projects %}
+    <li>
+        {{ project.title }} ({{ project.start_date }} - {{ project.end_date }})
+        <a href="/projects/edit/{{ project.id }}/">Edit</a> |
+        <a href="/projects/delete/{{ project.id }}/">Delete</a>
+    </li>
+{% empty %}
+    <li>No projects found.</li>
+{% endfor %}
+</ul>
+{% endblock %}
+
+
+
+</body>
+</html>

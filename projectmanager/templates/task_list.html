@@ -1,0 +1,54 @@
+    {% extends 'base.html' %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+{% block content %}
+<h2>Tasks</h2>
+<a href="/tasks/create/">Create Task</a>
+
+<!-- Filtering -->
+<select id="filter" onchange="filterTasks()">
+  <option>All</option>
+  <option>Pending</option>
+  <option>In Progress</option>
+  <option>Done</option>
+</select>
+
+<div id="task-container">
+  {% include 'partials/task_list_partial.html' %}
+</div>
+
+<script>
+function filterTasks() {
+  let status = document.getElementById("filter").value;
+  fetch(`/tasks/filter/?status=${status}`)
+  .then(res => res.text())
+  .then(html => {
+    document.getElementById("task-container").innerHTML = html;
+  });
+}
+
+function updateStatus(taskId, newStatus) {
+  fetch(`/tasks/${taskId}/update-status/`, {
+    method: "POST",
+    headers: { "X-CSRFToken": "{{ csrf_token }}" },
+    body: new URLSearchParams({ "status": newStatus })
+  })
+  .then(res => res.json())
+  .then(data => {
+    if (data.success) {
+      document.getElementById(`status-${taskId}`).innerText = data.status;
+    }
+  });
+}
+</script>
+{% endblock %}
+
+</body>
+</html>
